@@ -136,9 +136,10 @@ class LeadController extends Controller
 
     public function leads_import(Request $request) {
         $request->validate([
-            'file' => 'required|mimetypes:text/csv|mimes:csv'
+            'file' => ['required', 'file', 'mimes:csv,txt', 'extensions:csv'],
         ]); 
-        Excel::import(new LeadsImport, request()->file('file'));
+
+        Excel::import(new LeadsImport, $request->file('file'), null, \Maatwebsite\Excel\Excel::CSV);
         session()->flash('message', 'Leads Imported Successfully');  
         return redirect()->route('leads.index');      
     }
